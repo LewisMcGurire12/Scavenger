@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Romantic Scavenger Hunt</title>
+<style>
+body { margin:0; overflow:hidden; font-family:sans-serif; background:#88cc88; }
+#gameCanvas { display:block; margin:0 auto; background:#a0d080; }
+#message { position:absolute; top:10px; left:50%; transform:translateX(-50%);
+           background:white; padding:10px; border:2px solid black; display:none; font-weight:bold; }
+#touchControls { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); }
+#touchControls button { width:60px; height:60px; font-size:24px; margin:2px; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="640" height="480"></canvas>
+<div id="message"></div>
+
+<div id="touchControls">
+  <button id="up">⬆</button><br>
+  <button id="left">⬅</button>
+  <button id="down">⬇</button>
+  <button id="right">➡</button>
+</div>
+
+<script>
+// --- CANVAS SETUP ---
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+// --- PLAYER ---
+const player = { x:50, y:50, size:32, speed:2, sprite:null };
+
+// --- LOAD SPRITES ---
+const images = {};
+function loadImages(callback){
+  const files = {
+    player:'images/player.png',
+    pineapple:'images/pineapple.png',
+    vinyl:'images/vinyl.png',
+    dog:'images/dog_collar.png',
+    exit:'images/door.png',
+    concert:'images/concert.png'
+  };
+  let loaded = 0;
+  const keys = Object.keys(files);
+  for(const key of keys){
+    images[key] = new Image();
+    images[key].src = files[key];
+    images[key].onload = ()=>{ loaded++; if(loaded === keys.length) callback(); };
+  }
+}
+
+// --- INPUT ---
+const keysPressed = {};
+document.addEventListener('keydown', e=>keysPressed[e.key]=true);
+document.addEventListener('keyup', e=>keysPressed[e.key]=false);
+
+const touchKeys = { ArrowUp:false, ArrowDown:false, ArrowLeft:false, ArrowRight:false };
+document.getElementById('up').addEventListener('touchstart',()=>touchKeys.ArrowUp=true);
+document.getElementById('up').addEventListener('touchend',()=>touchKeys.ArrowUp=false);
+document.getElementById('down').addEventListener('touchstart',()=>touchKeys.ArrowDown=true);
+document.getElementById('down').addEventListener('touchend',()=>touchKeys.ArrowDown=false);
+document.getElementById('left').addEventListener('touchstart',()=>touchKeys.ArrowLeft=true);
+document.getElementById('left').addEventListener('touchend',()=>touchKeys.ArrowLeft=false);
+document.getElementById('right').addEventListener('touchstart',()=>touchKeys.ArrowRight=true);
+document.getElementById('right').addEventListener('touchend',()=>touchKeys.ArrowRight=false);
+
+// --- MESSAGE ---
+function showMessage(msg
